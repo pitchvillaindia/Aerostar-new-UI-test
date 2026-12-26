@@ -1,4 +1,4 @@
-/* Aerostar Edge landing page */
+/* Aerostar Edge: shared by the landing page and the universities page */
 (() => {
   document.documentElement.classList.add('js');
   const $ = (s, r = document) => r.querySelector(s);
@@ -25,7 +25,9 @@
   $$('.search').forEach(f => f.addEventListener('submit', e => { const i = $('input', f); if (!i.value.trim()) { e.preventDefault(); i.focus(); } }));
 
   /* Banners: they move only when the visitor swipes or taps */
-  const track = $('.track'), slides = $$('.slide'), dots = $$('.dot');
+  const track = $('.track');
+  if (track) {
+  const slides = $$('.slide'), dots = $$('.dot');
   let now = 0;
   const show = i => track.scrollTo({ left: slides[(i + slides.length) % slides.length].offsetLeft - slides[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
   const mark = () => {
@@ -39,6 +41,7 @@
   track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
   addEventListener('resize', () => { track.scrollLeft = slides[now].offsetLeft - slides[0].offsetLeft; });
   mark();
+  }
 
   /* Job goals: names, links and photos come from the course list further down the page */
   const COURSE = Object.fromEntries($$('.course').map(c => [c.id, { name: $('strong span', c).textContent, level: $('.level', c).textContent.split(',')[0], href: $('a', c).href, src: $('img', c).src }]));
@@ -78,6 +81,10 @@
     $('#count').textContent = `${on.length} courses shown`;
   };
   filters.forEach(f => f.addEventListener('click', () => filter(f)));
+
+  /* Meeting form: a preview, so nothing is sent */
+  const form = $('#meeting-form');
+  if (form) form.addEventListener('submit', e => { e.preventDefault(); const n = $('.note', form); n.hidden = false; n.scrollIntoView({ block: 'nearest' }); });
 
   /* Questions */
   $$('.q button').forEach(b => b.addEventListener('click', () => {

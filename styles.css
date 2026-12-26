@@ -4,7 +4,7 @@
    16 Motion  17 Tablet  18 Mobile */
 
 /* 1 Tokens */
-@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(assets/manrope.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(manrope.woff2) format("woff2")}
 :root{
   --blue:#1455F5;--blue-dark:#0F46D1;--light:#EEF3FF;--white:#FFFFFF;--navy:#111936;
   --text:#68738B;--line:#E3E9F5;--subtle:#F7F9FF;--on-dark:#C9D3F2;
